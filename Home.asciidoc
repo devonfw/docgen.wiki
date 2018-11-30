@@ -1,1 +1,95 @@
-Welcome to the devon-docgen wiki!
+:toc:
+toc::[]
+
+= Devonfw Documentation Generator
+
+Here you find the instructions in how to use the devon DocGen tool.
+
+== Features
+With DocGen we can
+
+* maintain our documentation on github wiki as individual pages using http://www.methods.co.nz/asciidoc[asciidoc] based on our xref:guidelines[guidelines].
+* generate a single and self-contained document as `PDF`, `ePub` or `HTML` from it
+* convert wiki links into document internal links
+* have a single table of contents per complete document as well as per wiki page
+
+== Usage
+To start the generation manually you need to clone the wiki with the documentation to generate. Then open a command shell in the cloned project and call:
+[source,cmd]
+--------
+mvn clean package
+--------
+
+Then you will find the result in `target/generated-docs/`.
+
+== Guidelines
+In order to make DocGen work properly we follow these guidelines:
+
+* We maintain the documentation as collection of wiki pages. 
+* For the wiki usage we link (important) pages in the sidebar for navigation.
+* We use http://www.methods.co.nz/asciidoc/[AsciiDoc] for all wiki pages. This is not the default on github. Always switch +Edit mode+ to +AsciiDoc+ when creating new wiki pages.
+* For help on the syntax consult the http://asciidoctor.org/docs/asciidoc-writers-guide/[writers guide] and the http://powerman.name/doc/asciidoc[cheatsheet]
+* We start every page with the following skeleton/template:
++
+[source,asciidoc]
+--------
+:toc: macro
+toc::[]
+:idprefix:
+:idseparator: -
+= Title
+
+Your content
+--------
++
+* Wiki pages belong to categories that are also reflected by a naming convention
+** `coding-*` is used for pages about general aspects to development and writing code.
+** `guide-*` is used for pages that act as a guide to a specific topic. It describes what to do and how to do it for that topic from the perspective of a developer.
+** `alternative-*` is used for pages that are not part of the suggested standard but are commonly used or popular alternatives to a proposed standard solution. Such page explains how to use such an alternative solution.
+** `architecture` is reserved for the architecture documentation.
+** `introduction-*` is used for pages that are part of the introduction into the OASP documentation (motivation and general goals).
+** `devonfw-*` is used for pages that are about the devonfw itself and will not be part of the official documentation.
+** `tutorial-*` is used for pages that are part of the tutorials.
+* To include images you need to follow this rules:
+** The best choice for high quality rendering is `SVG`. As the wiki does not create mimetypes you have to 
+put the image on the https://github.com/devonfw/devonfw.github.io/[github pages].
+** You have to set the size so it gets properly rendered in the PDF. The width value to make it fit properly on the PDF page is `450`:
++
+[source,asciidoc]
+--------
+.Image Title
+image::http://devonfw.github.io/devon4j/images/MyImage.svg["alt-text", width="450", link="http://devonfw.github.io/devon4j/images/MyImage.svg"]
+--------
++
+* In order to make internal links work both in wiki as well as in generated documentation (PDF, ePub, HTML) you need to stick to this rules:
+** Do not use special characters (dot, ampersand, etc.) in section titles (use plain text e.g. "My Section")
+** If you link to a section, you simply use the section title in lower case with hyphens instead of spaces (e.g. "my-section"). Within the same wiki page you use `xref` (e.g. `\xref:my-section[link title]`) and between wiki pages you use `link` (e.g. `\link:guide-my-topic#my-section[link title]`).
+** In case you want to reference the top-level section of a wiki page you need to use +link+ without a section reference (e.g. `\link:guide-my-topic[link title]`) and NOT `xref` even if you place the link within the same wiki page.
+** From wiki pages included in the generated documentation (all official parts such as guides) only link via `link:` to other wiki pages that will also be part of the generated documentation. Otherwise you would produce dead links.
+* For editing larger files and offline work we recommend to checkout the wiki with git and use http://www.asciidocfx.com/[AsciiDocFx] as editor.
+* You need to ensure that the files use UTF-8 as encoding.
+
+== Tooling
+Our DocGen tool is technically based on the following tools:
+
+* http://maven.apache.org[maven]
+* http://asciidoctor.org[asciidoctor]
+** via http://asciidoctor.org/docs/asciidoctor-maven-plugin[asciidoctor-maven-plugin]
+* http://www.docbook.org[docbook]
+** via http://docbkx-tools.sourceforge.net/docbkx-maven-plugin/plugin-info.html[docbkx-maven-plugin]
+** using http://docbook.sourceforge.net/release/xsl/current[docbook XSL distribution]
+* http://ant.apache.org[ant]
+** via http://maven.apache.org/plugins/maven-antrun-plugin[maven-antrun-plugin]
+
+This setup was inspired by https://github.com/spring-projects/spring-boot/tree/master/spring-boot-docs/[spring-boot-docs] and improved for link processing, etc.
+Feel free to get inspired here or copy the entire solution if you like it.
+Thanks to all authors of the actual tools and to spring-boot for making this great DocGen happen.
+
+=== Editing asciidoc local with live preview
+You can checkout a github wiki as a git repository and edit it with an editor of your choice. For this we recommend the following tools:
+
+* http://www.asciidocfx.com/[AsciiDocFx]
+* https://addons.mozilla.org/fr/firefox/addon/asciidoctorjs-live-preview/[Asciidoc Preview for Firefox]
+* https://chrome.google.com/webstore/detail/asciidoctorjs-live-previe/iaalpfgpbocpdfblpnhhgllgbdbchmia[Asciidoc Preview for Chrome]
+* https://atom.io/packages/asciidoc-preview[Asciidoc Preview for Atom] and https://atom.io/packages/language-asciidoc[Asciidoc language for Atom]
+* https://github.com/asciidoctor/brackets-asciidoc-preview[Asciidoc Preview for Brackets]
