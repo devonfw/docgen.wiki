@@ -98,7 +98,7 @@ download a specific version `gem install <gem_name> -v <version>`
 ** Base image from the https://hub.docker.com/_/ruby/[official Ruby repo on Docker Hub]
 
 ** Content of Dockerfile
-    
+[source,ruby]
     FROM ruby
     RUN apt-get -y update && apt-get -y install libicu-dev cmake && rm -rf /var/lib/apt/lists/*
     RUN gem install github-linguist
