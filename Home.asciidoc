@@ -85,6 +85,40 @@ This setup was inspired by https://github.com/spring-projects/spring-boot/tree/m
 Feel free to get inspired here or copy the entire solution if you like it.
 Thanks to all authors of the actual tools and to spring-boot for making this great DocGen happen.
 
+If you want to edit your wiki locally without intefere with your real wiki, then please take a look at https://github.com/gollum/gollum[gollum]. Gollum is a git-based wiki, which can either be used on a linux machine or in a docker container.
+
+* https://github.com/gollum/gollum#installation[Installation]
+
+CAUTION: When encounter `Gem:MissingSpecVersionError` then you need to
+download a specific version `gem install <gem_name> -v <version>`
+
+* https://github.com/gollum/gollum#running[Running]
+* https://github.com/gollum/gollum#configuration[Configuration Options]
+* https://github.com/gollum/gollum/wiki/Gollum-via-Docker[Docker]
+** Base image from the https://hub.docker.com/_/ruby/[official Ruby repo on Docker Hub]
+
+** Content of Dockerfile
+    
+    FROM ruby
+    RUN apt-get -y update && apt-get -y install libicu-dev cmake && rm -rf /var/lib/apt/lists/*
+    RUN gem install github-linguist
+    RUN gem install gollum
+    RUN gem install org-ruby  # optional
+    WORKDIR /wiki
+    ENTRYPOINT ["gollum", "--port", "80"]
+    EXPOSE 80
+
+[NOTE]
+====
+* Working directory of the docker container is `/wiki`
+* Default port is 80 
+====
+
+** https://github.com/gollum/gollum/wiki/Gollum-via-Docker#building-the-docker-image[Building the Docker image]
+
+** https://github.com/gollum/gollum/wiki/Gollum-via-Docker#running-the-docker-container[Running the Docker Container]
+
+
 === Editing asciidoc local with live preview
 You can checkout a github wiki as a git repository and edit it with an editor of your choice. For this we recommend the following tools:
 
