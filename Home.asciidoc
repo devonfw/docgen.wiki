@@ -119,7 +119,7 @@ download a specific version `gem install <gem_name> -v <version>`
 *** `docker build -t gollum .` will work
 
 ** https://github.com/gollum/gollum/wiki/Gollum-via-Docker#running-the-docker-container[Running the Docker Container]
-*** `docker run -v `pwd`:/wiki -p 4567:80 gollum` on Linux
+*** `docker run -v +++`+++pwd+++`+++:/wiki -p 4567:80 gollum` on Linux
 *** `docker run -v C:\Users\MyUser\Desktop\my-windows-wiki:/wiki -p 4567:80 gollum` on Windows
 
 [NOTE]
