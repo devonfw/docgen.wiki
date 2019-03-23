@@ -116,8 +116,19 @@ download a specific version `gem install <gem_name> -v <version>`
 ====
 
 ** https://github.com/gollum/gollum/wiki/Gollum-via-Docker#building-the-docker-image[Building the Docker image]
+*** `docker build -t gollum .` will work
 
 ** https://github.com/gollum/gollum/wiki/Gollum-via-Docker#running-the-docker-container[Running the Docker Container]
+*** `docker run -v `pwd`:/wiki -p 4567:80 gollum` on Linux
+*** `docker run -v C:\Users\MyUser\Desktop\my-windows-wiki:/wiki -p 4567:80 gollum` on Windows
+
+[NOTE]
+====
+`$Env:COMPOSE_CONVERT_WINDOWS_PATHS=1` must be set by a Windows Powershell 
+
+Otherwise your volume will not bind in the container https://docs.docker.com/compose/reference/envvars/#compose_convert_windows_paths[Reference]
+====
+
 
 
 === Editing asciidoc local with live preview
