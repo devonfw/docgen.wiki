@@ -103,6 +103,7 @@ download a specific version `gem install <gem_name> -v <version>`
     RUN apt-get -y update && apt-get -y install libicu-dev cmake && rm -rf /var/lib/apt/lists/*
     RUN gem install github-linguist
     RUN gem install gollum
+    RUN gem install asciidoctor # mandatory
     RUN gem install org-ruby  # optional
     WORKDIR /wiki
     ENTRYPOINT ["gollum", "--port", "80"]
