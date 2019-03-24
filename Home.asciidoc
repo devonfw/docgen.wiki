@@ -122,6 +122,16 @@ download a specific version `gem install <gem_name> -v <version>`
 *** `docker run -v +++`+++pwd+++`+++:/wiki -p 4567:80 gollum` on Linux
 *** `docker run -v C:\Users\MyUser\Desktop\my-windows-wiki:/wiki -p 4567:80 gollum` on Windows with Docker Desktop
 *** `docker run -v //c/Users/MyUser/Desktop/my-windows-wiki:/wiki -p 4567:80 gollum` on Windows with Docker Toolbox
+*** For Docker Compose:   
+[source,ruby]
+     version: '3'
+     services:
+        devonfw-wiki:
+            volumes:
+            - '<path>:/wiki'
+            ports:
+            - '4567:80'
+            image: gollum
 
 [NOTE]
 ====
