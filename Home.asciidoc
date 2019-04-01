@@ -85,7 +85,18 @@ This setup was inspired by https://github.com/spring-projects/spring-boot/tree/m
 Feel free to get inspired here or copy the entire solution if you like it.
 Thanks to all authors of the actual tools and to spring-boot for making this great DocGen happen.
 
-If you want to edit your wiki locally without intefere with your real wiki, then please take a look at https://github.com/gollum/gollum[gollum]. Gollum is a git-based wiki, which can either be used on a linux machine or in a docker container.
+=== Editing asciidoc local with live preview
+You can checkout a github wiki as a git repository and edit it with an editor of your choice. For this we recommend the following tools:
+
+* http://www.asciidocfx.com/[AsciiDocFx]
+* https://addons.mozilla.org/fr/firefox/addon/asciidoctorjs-live-preview/[Asciidoc Preview for Firefox]
+* https://chrome.google.com/webstore/detail/asciidoctorjs-live-previe/iaalpfgpbocpdfblpnhhgllgbdbchmia[Asciidoc Preview for Chrome]
+* https://atom.io/packages/asciidoc-preview[Asciidoc Preview for Atom] and https://atom.io/packages/language-asciidoc[Asciidoc language for Atom]
+* https://github.com/asciidoctor/brackets-asciidoc-preview[Asciidoc Preview for Brackets]
+
+=== Editing asciidoc with local wiki emulation
+
+If you want to edit your wiki locally without intefere with your real wiki, then please take a look at https://github.com/gollum/gollum[gollum]. Gollum is a git-based wiki, which can either be used on a linux machine or in a docker container. This github wikis are somehow based on the same technology as gollum.
 
 * https://github.com/gollum/gollum#installation[Installation]
 
@@ -139,14 +150,3 @@ download a specific version `gem install <gem_name> -v <version>`
 
 Otherwise your volume will not bind in the container https://docs.docker.com/compose/reference/envvars/#compose_convert_windows_paths[Reference]
 ====
-
-
-
-=== Editing asciidoc local with live preview
-You can checkout a github wiki as a git repository and edit it with an editor of your choice. For this we recommend the following tools:
-
-* http://www.asciidocfx.com/[AsciiDocFx]
-* https://addons.mozilla.org/fr/firefox/addon/asciidoctorjs-live-preview/[Asciidoc Preview for Firefox]
-* https://chrome.google.com/webstore/detail/asciidoctorjs-live-previe/iaalpfgpbocpdfblpnhhgllgbdbchmia[Asciidoc Preview for Chrome]
-* https://atom.io/packages/asciidoc-preview[Asciidoc Preview for Atom] and https://atom.io/packages/language-asciidoc[Asciidoc language for Atom]
-* https://github.com/asciidoctor/brackets-asciidoc-preview[Asciidoc Preview for Brackets]
